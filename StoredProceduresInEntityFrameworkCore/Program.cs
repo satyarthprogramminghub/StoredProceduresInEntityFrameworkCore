@@ -22,28 +22,28 @@ namespace StoredProceduresInEntityFrameworkCore
             Console.WriteLine("");
             Console.WriteLine("=== EF Core Stored Procedures Demo ===\n");
 
-            //// 1. Parameterless stored procedure
-            //Console.WriteLine("1. Getting all employees:");
-            //Console.WriteLine(new string('-', 80));
-            //Console.WriteLine($"{"ID",-5} {"First Name",-20} {"Last Name",-20} {"Department",-15} {"Salary",-12}");
-            //Console.WriteLine(new string('-', 80));
+            // 1. Parameterless stored procedure
+            Console.WriteLine("1. Getting all employees:");
+            Console.WriteLine(new string('-', 80));
+            Console.WriteLine($"{"ID",-5} {"First Name",-20} {"Last Name",-20} {"Department",-15} {"Salary",-12}");
+            Console.WriteLine(new string('-', 80));
 
-            //var allEmployees = await GetAllEmployees(options);
+            var allEmployees = await GetAllEmployees(options);
 
-            //if (allEmployees.Count == 0)
-            //{
-            //    Console.WriteLine("No employees found.");
-            //}
-            //else
-            //{
-            //    foreach (var emp in allEmployees)
-            //    {
-            //        Console.WriteLine($"{emp.Id,-5} {emp.FirstName,-20} {emp.LastName,-20} {emp.Department,-15} {emp.Salary:C}");
-            //    }
-            //}
+            if (allEmployees.Count == 0)
+            {
+                Console.WriteLine("No employees found.");
+            }
+            else
+            {
+                foreach (var emp in allEmployees)
+                {
+                    Console.WriteLine($"{emp.Id,-5} {emp.FirstName,-20} {emp.LastName,-20} {emp.Department,-15} {emp.Salary:C}");
+                }
+            }
 
-            //Console.WriteLine(new string('-', 80));
-            //Console.WriteLine($"Total Employees: {allEmployees.Count}\n");
+            Console.WriteLine(new string('-', 80));
+            Console.WriteLine($"Total Employees: {allEmployees.Count}\n");
 
             // 2. Input parameters
             Console.WriteLine("2. Getting IT department employees:");
